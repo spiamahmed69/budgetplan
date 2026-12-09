@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 375px;
+  --breakpoint-ml: 425px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lt: 992px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1920px;
+  --color-teal-deep: #0F3D3A;
+  --color-teal-dark: #0A2E2C;
+  --color-cream: #FAF6EE;
+  --color-cream-dark: #F1EAD8;
+  --color-crimson: #D92B2B;
+  --color-mustard: #E8A317;
+  --color-ink: #14201F;
+  --color-muted: #5B6B69;
+  --font-bn: "Hind Siliguri", "Inter", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-bn);
+  background-color: #FAF6EE;
+  color: #14201F;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { line-height: 1.25; }
+input, select, textarea { font-size: 16px; }
+:focus-visible { outline: 3px solid #D92B2B; outline-offset: 2px; border-radius: 6px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Outlined display numerals, like the reference design's counters */
+.outline-num {
+  color: transparent;
+  -webkit-text-stroke: 2px #0F3D3A;
+  font-weight: 700;
+}
+.outline-num-light {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(250, 246, 238, 0.85);
+  font-weight: 700;
+}
+/* Graph-paper background for the toolbox section */
+.graph-paper {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(15, 61, 58, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 61, 58, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+/* Ticket card: dashed divider + side notches */
+.ticket {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(15, 61, 58, 0.12);
+}
+.ticket::before, .ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px; height: 22px;
+  background: #0F3D3A;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.ticket::before { left: -11px; }
+.ticket::after { right: -11px; }
+.ticket-dash {
+  border-top: 2px dashed rgba(15, 61, 58, 0.25);
+}
+.brush-underline {
+  background-image: linear-gradient(100deg, transparent 0%, #E8A317 8%, #E8A317 92%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.32em;
+  background-position: 0 88%;
+  padding-bottom: 0.1em;
+}
