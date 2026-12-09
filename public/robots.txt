@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://budgetplan.vercel.app/sitemap.xml
