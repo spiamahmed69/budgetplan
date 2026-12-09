@@ -16,7 +16,8 @@ export function moonInfo(date = new Date()) {
 
 function daysUntil(dateStr) {
   const now = new Date(); now.setHours(0, 0, 0, 0)
-  const d = new Date(`${dateStr}T00:00:00`)
+  const ascii = String(dateStr).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d))
+  const d = new Date(`${ascii}T00:00:00`)
   return Math.max(0, Math.ceil((d - now) / 86400000))
 }
 
